@@ -289,8 +289,10 @@ python3 -m venv re/.venv
   ```text
   RTEWgdst%^&23fb87*#W3rdfd67W$#&^*&*@#!$DFedfty$^%TW##E#@%$dsTH^*&*&fasdfa<><?>>LfdfdfF$T$ggadsf4^&k%@#$*)#!FGFDGs$#%%&%DGFeawef
   ```
-  令 $L = \text{TotalPacketLength}$，对 $i \in [7, L - 1]$：
-  $$\text{buf}[i] \gets \text{buf}[i] \oplus \text{m\_weakPwd64}\big[(\lfloor L / 3 \rfloor + (i - 7)) \bmod 127\big]$$
+  令 `L = TotalPacketLength`，对 `i in [7, L - 1]`：
+  ```text
+  buf[i] ^= m_weakPwd64[(L // 3 + (i - 7)) % 127]
+  ```
 - **单包 RC4（`(Flags & 0x02) != 0`）**：下发密钥后按标准 RC4 KSA 生成初始 256B S-Box，每个包独立拷一份对偏移 `7..L-1` 做 PRGA 异或。
 - **UDP KCP**：上行是 `[8B 大端 m_Sign] + [24B 小端 ikcp 头] + [25B 帧 + Protobuf]`；下行**没有 8B 前缀**，直接从 `24B ikcp 头` 开始。客户端初始用 `conv = 1, m_Sign = 0` 发 `1001`，拿到 `1001` 响应后把 `conv` 换成 `pid`、`m_Sign` 换成 `sign` 再发 `5001`。
 
