@@ -1,0 +1,28 @@
+# Python 虚拟环境依赖清单
+# 创建独立虚拟环境：
+#   python3 -m venv re/.venv
+#   ./re/.venv/bin/pip install -r re/requirements.txt
+
+# 核心必装（解密、反汇编、解包、压缩、加密）
+numpy==2.5.5
+capstone==5.0.9
+lz4==4.4.5
+pycryptodome==4.6.0
+pyelftools==0.33
+UnityPy==1.25.4
+brotli==1.2.1
+pillow==13.0.0
+
+# 可选（高阶二进制/音频/贴图/Lua 运行时分析）
+lief==1.0.0
+unicorn==2.1.4
+lupa==2.8
+astc_encoder_py==0.1.12
+etcpak==0.9.15
+texture2ddecoder==1.0.6
+fmod_toolkit==0.1.3
+pyfmodex==0.7.2
+tpk_ar==0.2.4
+attrs==26.1.0
+archspec==0.2.8
+fsspec==2026.9.0

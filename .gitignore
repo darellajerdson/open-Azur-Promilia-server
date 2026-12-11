@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+re/.venv/
+
+# Unpacked client / hotupdate / generated artifacts
+extracted/
+hotupdate/
+unpacked*/
+re/il2cpp/
+*.ipa
+*.apk
+*.xapk
